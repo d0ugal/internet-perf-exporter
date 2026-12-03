@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.2.123](https://github.com/d0ugal/internet-perf-exporter/compare/v0.2.122...v0.2.123) (2026-12-03)
+
+
+### Bug Fixes
+
+* update google.golang.org/genproto/googleapis/api digest to 22e8acf ([#867](https://github.com/d0ugal/internet-perf-exporter/issues/867)) ([9000543](https://github.com/d0ugal/internet-perf-exporter/commit/90005431940273a63f69be8c4f4cf4aefa0b8884))
+* update google.golang.org/genproto/googleapis/api digest to 28d205f ([#864](https://github.com/d0ugal/internet-perf-exporter/issues/864)) ([4e4eced](https://github.com/d0ugal/internet-perf-exporter/commit/4e4eced410a8d0be3294d8705d4d9966cb4d6a4c))
+* update google.golang.org/genproto/googleapis/rpc digest to 22e8acf ([#868](https://github.com/d0ugal/internet-perf-exporter/issues/868)) ([e6f87ad](https://github.com/d0ugal/internet-perf-exporter/commit/e6f87ad3a87b6676c7bee2268372109f64ffaf3f))
+* update google.golang.org/genproto/googleapis/rpc digest to 28d205f ([#865](https://github.com/d0ugal/internet-perf-exporter/issues/865)) ([fec7ce4](https://github.com/d0ugal/internet-perf-exporter/commit/fec7ce420da907a21c0edbc877644051612ab1d2))
+
 ## [0.2.122](https://github.com/d0ugal/internet-perf-exporter/compare/v0.2.121...v0.2.122) (2026-12-01)
 
 
