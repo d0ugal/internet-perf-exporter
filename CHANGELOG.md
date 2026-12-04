@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.124](https://github.com/d0ugal/internet-perf-exporter/compare/v0.2.123...v0.2.124) (2026-12-04)
+
+
+### Bug Fixes
+
+* update opentelemetry-go monorepo to v1.48.0 ([#870](https://github.com/d0ugal/internet-perf-exporter/issues/870)) ([ea167f9](https://github.com/d0ugal/internet-perf-exporter/commit/ea167f963192572319fda36bfbffaba9894a8b70))
+
 ## [0.2.123](https://github.com/d0ugal/internet-perf-exporter/compare/v0.2.122...v0.2.123) (2026-12-03)
 
 
