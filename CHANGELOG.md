@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.125](https://github.com/d0ugal/internet-perf-exporter/compare/v0.2.124...v0.2.125) (2026-12-05)
+
+
+### Bug Fixes
+
+* update module golang.org/x/crypto to v0.60.0 ([#872](https://github.com/d0ugal/internet-perf-exporter/issues/872)) ([318bd46](https://github.com/d0ugal/internet-perf-exporter/commit/318bd46245fe3bf44b4f22468db0a24506647314))
+
 ## [0.2.124](https://github.com/d0ugal/internet-perf-exporter/compare/v0.2.123...v0.2.124) (2026-12-04)
 
 
