@@ -1,5 +1,23 @@
 # Changelog
 
+## [0.2.126](https://github.com/d0ugal/internet-perf-exporter/compare/v0.2.125...v0.2.126) (2026-12-11)
+
+
+### Bug Fixes
+
+* update go toolchain directive to v1.27.5 ([#883](https://github.com/d0ugal/internet-perf-exporter/issues/883)) ([11496b1](https://github.com/d0ugal/internet-perf-exporter/commit/11496b1ebf592c46623717ade1f28b167b8cbb06))
+* update google.golang.org/genproto/googleapis/api digest to ec42e8b ([#880](https://github.com/d0ugal/internet-perf-exporter/issues/880)) ([55e7f61](https://github.com/d0ugal/internet-perf-exporter/commit/55e7f6141dc8e6867d2159010cc033eeb325f620))
+* update google.golang.org/genproto/googleapis/rpc digest to ec42e8b ([#881](https://github.com/d0ugal/internet-perf-exporter/issues/881)) ([34583c5](https://github.com/d0ugal/internet-perf-exporter/commit/34583c53bb90b083f765a1a4e8d54b6d21e00ae2))
+* update module github.com/bytedance/sonic to v1.16.0 ([#876](https://github.com/d0ugal/internet-perf-exporter/issues/876)) ([11664f4](https://github.com/d0ugal/internet-perf-exporter/commit/11664f41c782f1e49ad00480680d3d9ae64b1097))
+* update module go.mongodb.org/mongo-driver/v2 to v2.10.2 ([#887](https://github.com/d0ugal/internet-perf-exporter/issues/887)) ([ace4bc6](https://github.com/d0ugal/internet-perf-exporter/commit/ace4bc6045a9f9c7188da2c8c5b63e6e1560b6f7))
+* update module go.mongodb.org/mongo-driver/v2 to v2.11.0 ([#890](https://github.com/d0ugal/internet-perf-exporter/issues/890)) ([a89d975](https://github.com/d0ugal/internet-perf-exporter/commit/a89d975251f104264917f8d69b5f5bd17d56be2c))
+* update module go.opentelemetry.io/proto/otlp to v1.12.0 ([#889](https://github.com/d0ugal/internet-perf-exporter/issues/889)) ([2a3ab46](https://github.com/d0ugal/internet-perf-exporter/commit/2a3ab4681d2e0db3592b6fa244ceada4329a6c00))
+* update module golang.org/x/arch to v0.34.0 ([#891](https://github.com/d0ugal/internet-perf-exporter/issues/891)) ([3aed6eb](https://github.com/d0ugal/internet-perf-exporter/commit/3aed6eb95640d85c897d245053c91e9f9261dd40))
+* update module golang.org/x/crypto to v0.61.0 ([#892](https://github.com/d0ugal/internet-perf-exporter/issues/892)) ([31d1c3a](https://github.com/d0ugal/internet-perf-exporter/commit/31d1c3afca97548403f913390a3a975cd1342e23))
+* update module golang.org/x/net to v0.65.0 ([#893](https://github.com/d0ugal/internet-perf-exporter/issues/893)) ([4075b9a](https://github.com/d0ugal/internet-perf-exporter/commit/4075b9aa01941271c097e7ee88076b085e8a2014))
+* update module google.golang.org/grpc to v1.85.1 ([#885](https://github.com/d0ugal/internet-perf-exporter/issues/885)) ([63caab7](https://github.com/d0ugal/internet-perf-exporter/commit/63caab78170d81b539acb4a59111ef775fcc5b45))
+* update module google.golang.org/grpc to v1.86.0 ([#895](https://github.com/d0ugal/internet-perf-exporter/issues/895)) ([d6ae6f4](https://github.com/d0ugal/internet-perf-exporter/commit/d6ae6f499686ac0051ab79f97517aadb826b0214))
+
 ## [0.2.125](https://github.com/d0ugal/internet-perf-exporter/compare/v0.2.124...v0.2.125) (2026-12-08)
 
 
