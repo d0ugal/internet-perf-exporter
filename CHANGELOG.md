@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.2.127](https://github.com/d0ugal/internet-perf-exporter/compare/v0.2.126...v0.2.127) (2026-12-15)
+
+
+### Bug Fixes
+
+* update google.golang.org/genproto/googleapis/api digest to 5f09e1c ([#900](https://github.com/d0ugal/internet-perf-exporter/issues/900)) ([795b197](https://github.com/d0ugal/internet-perf-exporter/commit/795b197a1c08589d7402a78b0da6f0a28f089fdd))
+* update module github.com/klauspost/compress to v1.21.0 ([#897](https://github.com/d0ugal/internet-perf-exporter/issues/897)) ([47f1163](https://github.com/d0ugal/internet-perf-exporter/commit/47f11635bad663ea2142f7664dbfeb6fbc31af48))
+
 ## [0.2.126](https://github.com/d0ugal/internet-perf-exporter/compare/v0.2.125...v0.2.126) (2026-12-11)
 
 
