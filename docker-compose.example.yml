@@ -2,7 +2,7 @@ version: '3.8'
 
 services:
   internet-perf-exporter:
-    image: ghcr.io/d0ugal/internet-perf-exporter:latest@sha256:0b466132c948cf3d8dc21e2c539cd87c7886b4a23e76a2b0b51595891adec66b
+    image: ghcr.io/d0ugal/internet-perf-exporter:latest@sha256:42fccbcfbcb1fb2b828e5c80de35744c6648a1fa5859be535337f70608efd952
     container_name: internet-perf-exporter
     ports:
       - "8080:8080"
