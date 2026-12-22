@@ -14,32 +14,22 @@ A Prometheus exporter for monitoring internet performance metrics using multiple
 
 ## Metrics
 
-### Speed Metrics
-- `internet_perf_exporter_download_speed_mbps`: Download speed in Mbps
-- `internet_perf_exporter_upload_speed_mbps`: Upload speed in Mbps
-
-### Latency Metrics
-- `internet_perf_exporter_latency_ms`: Latency in milliseconds (histogram)
-- `internet_perf_exporter_jitter_ms`: Jitter in milliseconds
-- `internet_perf_exporter_packet_loss_percent`: Packet loss percentage (0-100)
-
-### Test Metrics
-- `internet_perf_exporter_test_duration_seconds`: Duration of speed test in seconds (histogram)
-- `internet_perf_exporter_test_success`: Test success status (1=success, 0=failure)
-- `internet_perf_exporter_test_failed_total`: Total number of failed tests
-
-### Server Info
-- `internet_perf_exporter_server_info`: Information about the test server
-
-### Collection Metrics
-- `internet_perf_exporter_collection_duration_seconds`: Duration of collection in seconds
-- `internet_perf_exporter_collection_success_total`: Total number of successful collections
-- `internet_perf_exporter_collection_failed_total`: Total number of failed collections
-
-All metrics include labels:
-- `backend`: Backend name (speedtest, fast)
-- `server_id`: Server identifier
-- `server_location`: Server location/name
+| Metric | Type | Labels | Description |
+| --- | --- | --- | --- |
+| `internet_perf_exporter_download_speed_mbps` | gauge | `backend`, `server_id`, `server_location` | Download speed in Mbps |
+| `internet_perf_exporter_upload_speed_mbps` | gauge | `backend`, `server_id`, `server_location` | Upload speed in Mbps |
+| `internet_perf_exporter_latency_ms` | histogram | `backend`, `server_id`, `server_location` | Latency in milliseconds |
+| `internet_perf_exporter_jitter_ms` | gauge | `backend`, `server_id`, `server_location` | Jitter in milliseconds |
+| `internet_perf_exporter_packet_loss_percent` | gauge | `backend`, `server_id`, `server_location` | Packet loss percentage (0-100) |
+| `internet_perf_exporter_test_duration_seconds` | histogram | `backend`, `server_id`, `server_location` | Duration of speed test in seconds |
+| `internet_perf_exporter_test_success` | gauge | `backend`, `server_id`, `server_location` | Test success status (1=success, 0=failure) |
+| `internet_perf_exporter_test_failed_total` | counter | `backend`, `reason` | Total number of failed tests |
+| `internet_perf_exporter_server_info` | gauge | `backend`, `server_id`, `server_location`, `server_name`, `server_country` | Information about the test server |
+| `internet_perf_exporter_collection_duration_seconds` | gauge | `backend`, `interval_seconds` | Duration of collection in seconds |
+| `internet_perf_exporter_collection_success_total` | counter | `backend`, `interval_seconds` | Total number of successful collections |
+| `internet_perf_exporter_collection_failed_total` | counter | `backend`, `interval_seconds` | Total number of failed collections |
+| `internet_perf_exporter_collection_interval_seconds` | gauge | `backend` | Collection interval in seconds |
+| `internet_perf_exporter_collection_timestamp` | gauge | `backend`, `interval_seconds` | Timestamp of collection |
 
 ### Endpoints
 - `GET /`: HTML dashboard with service status and metrics information
