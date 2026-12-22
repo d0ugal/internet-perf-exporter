@@ -227,6 +227,12 @@ rate(internet_perf_exporter_collection_success_total[5m]) /
 rate(internet_perf_exporter_collection_success_total[5m] + internet_perf_exporter_collection_failed_total[5m])
 ```
 
+## Grafana Dashboard
+
+![Internet Performance Exporter dashboard](dashboards/internet-perf-exporter.png)
+
+An example dashboard is in [`dashboards/internet-perf-exporter.json`](dashboards/internet-perf-exporter.json). In Grafana, go to **Dashboards > New > Import**, upload the file and choose your Prometheus-compatible data source. The `job` variable is filled in from your scrape configuration.
+
 ## Development
 
 ### Build
