@@ -1,5 +1,19 @@
 # Changelog
 
+## [0.2.128](https://github.com/d0ugal/internet-perf-exporter/compare/v0.2.127...v0.2.128) (2026-12-22)
+
+
+### Bug Fixes
+
+* update google.golang.org/genproto/googleapis/api digest to 6871568 ([#914](https://github.com/d0ugal/internet-perf-exporter/issues/914)) ([82dc8a9](https://github.com/d0ugal/internet-perf-exporter/commit/82dc8a953ad838b9ecb434cacb113eb3edd077df))
+* update google.golang.org/genproto/googleapis/rpc digest to 5f09e1c ([#901](https://github.com/d0ugal/internet-perf-exporter/issues/901)) ([5fdebbf](https://github.com/d0ugal/internet-perf-exporter/commit/5fdebbf154e01f7b746246e0e3c1852b445f8b01))
+* update google.golang.org/genproto/googleapis/rpc digest to 6871568 ([#915](https://github.com/d0ugal/internet-perf-exporter/issues/915)) ([bfb9ce6](https://github.com/d0ugal/internet-perf-exporter/commit/bfb9ce617383b764d7b24d06f6deeb0428658b4b))
+* update module github.com/cenkalti/backoff/v7 to v7.1.0 ([#916](https://github.com/d0ugal/internet-perf-exporter/issues/916)) ([167d028](https://github.com/d0ugal/internet-perf-exporter/commit/167d02888ac452e4b6176ecfa2eb8d1672cf2842))
+* update module github.com/gabriel-vasile/mimetype to v1.4.17 ([#912](https://github.com/d0ugal/internet-perf-exporter/issues/912)) ([d95e298](https://github.com/d0ugal/internet-perf-exporter/commit/d95e2989d8f7c74473581b8ba8cd0b45f98c1551))
+* update module github.com/grpc-ecosystem/grpc-gateway/v2 to v2.35.0 ([#910](https://github.com/d0ugal/internet-perf-exporter/issues/910)) ([ef6b885](https://github.com/d0ugal/internet-perf-exporter/commit/ef6b8855060ed1dbef831b82855083a33388121f))
+* update module github.com/quic-go/quic-go to v0.67.0 ([#913](https://github.com/d0ugal/internet-perf-exporter/issues/913)) ([248715b](https://github.com/d0ugal/internet-perf-exporter/commit/248715be018e4bc299ab0be1cdd26efe50c3a7c4))
+* update module golang.org/x/crypto to v0.62.0 ([#904](https://github.com/d0ugal/internet-perf-exporter/issues/904)) ([a711aca](https://github.com/d0ugal/internet-perf-exporter/commit/a711aca884e4fd09975c2f7a51856e690d0a7e29))
+
 ## [0.2.127](https://github.com/d0ugal/internet-perf-exporter/compare/v0.2.126...v0.2.127) (2026-12-15)
 
 
