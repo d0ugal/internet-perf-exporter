@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.2.129](https://github.com/d0ugal/internet-perf-exporter/compare/v0.2.128...v0.2.129) (2026-12-24)
+
+
+### Bug Fixes
+
+* update module github.com/cenkalti/backoff/v7 to v7.1.1 ([#925](https://github.com/d0ugal/internet-perf-exporter/issues/925)) ([2f71b80](https://github.com/d0ugal/internet-perf-exporter/commit/2f71b808a07b479efccb84c58bc11f9f7c4023e4))
+* update module github.com/grafana/pyroscope-go/godeltaprof to v0.1.13 ([#923](https://github.com/d0ugal/internet-perf-exporter/issues/923)) ([51cb127](https://github.com/d0ugal/internet-perf-exporter/commit/51cb127eec1e736f06bf4d3cf5df1407bc8be4c0))
+* update module github.com/pandatix/go-abnf to v0.6.0 ([#921](https://github.com/d0ugal/internet-perf-exporter/issues/921)) ([8912b07](https://github.com/d0ugal/internet-perf-exporter/commit/8912b07738f2ee7a3fd1ae520674dac50089a83c))
+* update module github.com/prometheus/common to v0.75.0 ([#924](https://github.com/d0ugal/internet-perf-exporter/issues/924)) ([80601d2](https://github.com/d0ugal/internet-perf-exporter/commit/80601d2481b64592b63b6032b5111af928986dc3))
+
 ## [0.2.128](https://github.com/d0ugal/internet-perf-exporter/compare/v0.2.127...v0.2.128) (2026-12-22)
 
 
