@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.2.130](https://github.com/d0ugal/internet-perf-exporter/compare/v0.2.129...v0.2.130) (2026-12-26)
+
+
+### Bug Fixes
+
+* update module github.com/bytedance/gopkg to v0.2.0 ([#928](https://github.com/d0ugal/internet-perf-exporter/issues/928)) ([11c3881](https://github.com/d0ugal/internet-perf-exporter/commit/11c3881536305a6c15aada5e7be7703d54a2a993))
+* update module github.com/cenkalti/backoff/v7 to v7.1.3 ([#927](https://github.com/d0ugal/internet-perf-exporter/issues/927)) ([51048d0](https://github.com/d0ugal/internet-perf-exporter/commit/51048d012bc0297280950c230feb4869bf50eeda))
+* update module github.com/gin-gonic/gin to v1.13.0 ([#930](https://github.com/d0ugal/internet-perf-exporter/issues/930)) ([b3b881a](https://github.com/d0ugal/internet-perf-exporter/commit/b3b881ae5794008ca9f73cd7a0b8f23e04f75b9a))
+
 ## [0.2.129](https://github.com/d0ugal/internet-perf-exporter/compare/v0.2.128...v0.2.129) (2026-12-24)
 
 
