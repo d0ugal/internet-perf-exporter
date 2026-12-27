@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.131](https://github.com/d0ugal/internet-perf-exporter/compare/v0.2.130...v0.2.131) (2026-12-27)
+
+
+### Bug Fixes
+
+* update module github.com/cenkalti/backoff/v7 to v7.1.5 ([#932](https://github.com/d0ugal/internet-perf-exporter/issues/932)) ([e2473ca](https://github.com/d0ugal/internet-perf-exporter/commit/e2473ca2eecfead4c41500eb7f00ff673ec9fbc3))
+
 ## [0.2.130](https://github.com/d0ugal/internet-perf-exporter/compare/v0.2.129...v0.2.130) (2026-12-26)
 
 
