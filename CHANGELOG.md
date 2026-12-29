@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.133](https://github.com/d0ugal/internet-perf-exporter/compare/v0.2.132...v0.2.133) (2026-12-29)
+
+
+### Bug Fixes
+
+* update module github.com/d0ugal/promexporter to v1.14.80 ([#937](https://github.com/d0ugal/internet-perf-exporter/issues/937)) ([fe7fbf0](https://github.com/d0ugal/internet-perf-exporter/commit/fe7fbf0496854d1d2d764b76ebe51b3dce829a06))
+
 ## [0.2.132](https://github.com/d0ugal/internet-perf-exporter/compare/v0.2.131...v0.2.132) (2026-12-28)
 
 
