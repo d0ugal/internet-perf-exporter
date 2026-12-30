@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.134](https://github.com/d0ugal/internet-perf-exporter/compare/v0.2.133...v0.2.134) (2026-12-30)
+
+
+### Bug Fixes
+
+* update module github.com/cloudwego/base64x to v0.1.8 ([#940](https://github.com/d0ugal/internet-perf-exporter/issues/940)) ([bcd8cea](https://github.com/d0ugal/internet-perf-exporter/commit/bcd8cead231a03b3111cfe6d3f109cbd901e265c))
+
 ## [0.2.133](https://github.com/d0ugal/internet-perf-exporter/compare/v0.2.132...v0.2.133) (2026-12-29)
 
 
