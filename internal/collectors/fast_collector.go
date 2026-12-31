@@ -75,13 +75,11 @@ func (fc *FastCollector) run(ctx context.Context, backendCfg config.BackendConfi
 }
 
 func (fc *FastCollector) collect(ctx context.Context, backendCfg config.BackendConfig) {
-	// Try to acquire the test lock to ensure only one test runs at a time
+	// Only one test runs at a time
 	coordinator := GetCoordinator()
 
-	// Try to acquire lock with a timeout to avoid blocking indefinitely
-	// If another test is running, skip this collection cycle
-	if !coordinator.TryLock() {
-		slog.Warn("Another test is currently running, skipping fast.com collection", "backend", "fast")
+	// Wait for any other backend's test to finish first
+	if !coordinator.Lock(ctx) {
 		return
 	}
 
@@ -116,6 +114,8 @@ func (fc *FastCollector) collect(ctx context.Context, backendCfg config.BackendC
 			"interval_seconds": fmt.Sprintf("%d", interval),
 		}).Inc()
 
+		recordFailure(fc.metrics, "fast")
+
 		if collectorSpan != nil {
 			collectorSpan.RecordError(err)
 		}
@@ -129,6 +129,8 @@ func (fc *FastCollector) collect(ctx context.Context, backendCfg config.BackendC
 		"server_id":       result.ServerID,
 		"server_location": result.ServerLocation,
 	}
+
+	dropOtherServers(fc.metrics, labels)
 
 	fc.metrics.DownloadSpeedMbps.With(labels).Set(result.DownloadMbps)
 
