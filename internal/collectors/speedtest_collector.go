@@ -75,13 +75,11 @@ func (sc *SpeedtestCollector) run(ctx context.Context, backendCfg config.Backend
 }
 
 func (sc *SpeedtestCollector) collect(ctx context.Context, backendCfg config.BackendConfig) {
-	// Try to acquire the test lock to ensure only one test runs at a time
+	// Only one test runs at a time
 	coordinator := GetCoordinator()
 
-	// Try to acquire lock with a timeout to avoid blocking indefinitely
-	// If another test is running, skip this collection cycle
-	if !coordinator.TryLock() {
-		slog.Warn("Another test is currently running, skipping speedtest collection", "backend", "speedtest")
+	// Wait for any other backend's test to finish first
+	if !coordinator.Lock(ctx) {
 		return
 	}
 
@@ -116,6 +114,8 @@ func (sc *SpeedtestCollector) collect(ctx context.Context, backendCfg config.Bac
 			"interval_seconds": fmt.Sprintf("%d", interval),
 		}).Inc()
 
+		recordFailure(sc.metrics, "speedtest")
+
 		if collectorSpan != nil {
 			collectorSpan.RecordError(err)
 		}
@@ -129,6 +129,8 @@ func (sc *SpeedtestCollector) collect(ctx context.Context, backendCfg config.Bac
 		"server_id":       result.ServerID,
 		"server_location": result.ServerLocation,
 	}
+
+	dropOtherServers(sc.metrics, labels)
 
 	sc.metrics.DownloadSpeedMbps.With(labels).Set(result.DownloadMbps)
 	sc.metrics.UploadSpeedMbps.With(labels).Set(result.UploadMbps)
