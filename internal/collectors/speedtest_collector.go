@@ -139,10 +139,13 @@ func (sc *SpeedtestCollector) collect(ctx context.Context, backendCfg config.Bac
 	if result.LatencyMs > 0 {
 		sc.metrics.LatencyMs.With(labels).Observe(result.LatencyMs)
 	}
-	// Always set jitter and packet loss metrics when we have a test result
-	// This includes when the value is 0 (actual measurement), not just default values
+	// A jitter of 0 is a real measurement
 	sc.metrics.JitterMs.With(labels).Set(result.JitterMs)
-	sc.metrics.PacketLossPct.With(labels).Set(result.PacketLossPct)
+
+	// Packet loss is negative when it was not measured
+	if result.PacketLossPct >= 0 {
+		sc.metrics.PacketLossPct.With(labels).Set(result.PacketLossPct)
+	}
 
 	sc.metrics.TestDurationSeconds.With(labels).Observe(result.TestDurationSec)
 
@@ -199,6 +202,57 @@ func (sc *SpeedtestCollector) collect(ctx context.Context, backendCfg config.Bac
 	}
 }
 
+// milliseconds converts without dropping the fraction, which is most of the
+// value on a fast connection.
+func milliseconds(d time.Duration) float64 {
+	return float64(d) / float64(time.Millisecond)
+}
+
+// selectServer picks the configured server, or the closest one if none is
+// configured. The list holds only nearby servers, so a server chosen by id is
+// looked up when it is not there, rather than testing against another.
+func selectServer(
+	servers speedtest.Servers, cfg *config.SpeedtestConfig, fetch func(id string) (*speedtest.Server, error),
+) (*speedtest.Server, error) {
+	if cfg == nil {
+		return servers[0], nil
+	}
+
+	if cfg.ServerID > 0 {
+		id := fmt.Sprintf("%d", cfg.ServerID)
+
+		for _, server := range servers {
+			if server.ID == id {
+				return server, nil
+			}
+		}
+
+		server, err := fetch(id)
+		if err != nil {
+			return nil, fmt.Errorf("find speedtest server %s: %w", id, err)
+		}
+
+		return server, nil
+	}
+
+	for _, server := range servers {
+		if cfg.ServerName != "" && server.Name == cfg.ServerName {
+			return server, nil
+		}
+
+		if cfg.ServerName == "" && cfg.ServerCountry != "" && server.Country == cfg.ServerCountry {
+			return server, nil
+		}
+	}
+
+	if cfg.ServerName != "" || cfg.ServerCountry != "" {
+		slog.Warn("No nearby speedtest server matches, using the closest",
+			"server_name", cfg.ServerName, "server_country", cfg.ServerCountry)
+	}
+
+	return servers[0], nil
+}
+
 // SpeedtestBackend implements the Backend interface for speedtest.net
 type SpeedtestBackend struct{}
 
@@ -247,40 +301,11 @@ func (sb *SpeedtestBackend) RunTest(ctx context.Context, cfg config.BackendConfi
 		}, fmt.Errorf("no servers available")
 	}
 
-	var targetServer *speedtest.Server
-
-	// Select server based on config
-	if cfg.Speedtest != nil {
-		if cfg.Speedtest.ServerID > 0 {
-			// Find server by ID
-			for _, server := range serverList {
-				if server.ID == fmt.Sprintf("%d", cfg.Speedtest.ServerID) {
-					targetServer = server
-					break
-				}
-			}
-		} else if cfg.Speedtest.ServerName != "" {
-			// Find server by name
-			for _, server := range serverList {
-				if server.Name == cfg.Speedtest.ServerName {
-					targetServer = server
-					break
-				}
-			}
-		} else if cfg.Speedtest.ServerCountry != "" {
-			// Find server by country
-			for _, server := range serverList {
-				if server.Country == cfg.Speedtest.ServerCountry {
-					targetServer = server
-					break
-				}
-			}
-		}
-	}
-
-	// If no specific server selected, use closest (first in list)
-	if targetServer == nil {
-		targetServer = serverList[0]
+	targetServer, err := selectServer(serverList, cfg.Speedtest, func(id string) (*speedtest.Server, error) {
+		return speedtest.New().FetchServerByIDContext(testCtx, id)
+	})
+	if err != nil {
+		return nil, err
 	}
 
 	slog.Debug("Using speedtest server",
@@ -309,14 +334,14 @@ func (sb *SpeedtestBackend) RunTest(ctx context.Context, cfg config.BackendConfi
 			ServerLocation:  targetServer.Name,
 			ServerName:      targetServer.Name,
 			ServerCountry:   targetServer.Country,
-			LatencyMs:       float64(latency.Milliseconds()),
+			LatencyMs:       milliseconds(latency),
 			TestDurationSec: time.Since(startTime).Seconds(),
 			Success:         false,
 			Error:           fmt.Errorf("ping test failed: %w", err),
 		}, err
 	}
 
-	latencyMs := float64(latency.Milliseconds())
+	latencyMs := milliseconds(latency)
 
 	// Reset DataManager to clear accumulated chunks from ping test
 	if targetServer.Context != nil && targetServer.Context.Manager != nil {
@@ -380,9 +405,9 @@ func (sb *SpeedtestBackend) RunTest(ctx context.Context, cfg config.BackendConfi
 
 	// Extract jitter and packet loss from server
 	// Always extract values (even if 0) since they represent actual measurements
-	jitterMs := float64(targetServer.Jitter.Milliseconds())
+	jitterMs := milliseconds(targetServer.Jitter)
 
-	// Use the LossPercent() method to get packet loss percentage
+	// Negative if the test did not measure it
 	packetLossPct := targetServer.PacketLoss.LossPercent()
 
 	// Reset DataManager to clear accumulated chunks from upload test
