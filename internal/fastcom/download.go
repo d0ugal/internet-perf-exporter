@@ -78,11 +78,13 @@ func (c *Client) runDownloadTest(ctx context.Context, maxTime time.Duration) (fl
 						return
 					}
 
-					resp, err := c.httpClient.Do(req)
+					resp, err := c.do(req)
 					if err != nil {
 						if c.logger != nil {
 							c.logger.Debug("Download request failed", "error", err)
 						}
+
+						pause(ctx, done)
 
 						continue
 					}

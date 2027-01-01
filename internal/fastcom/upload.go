@@ -96,11 +96,13 @@ func (c *Client) runUploadTest(ctx context.Context, maxTime time.Duration) (floa
 					req.ContentLength = int64(payloadSize)
 					req.Header.Set("Content-Type", "application/octet-stream")
 
-					resp, err := c.httpClient.Do(req)
+					resp, err := c.do(req)
 					if err != nil {
 						if c.logger != nil {
 							c.logger.Debug("Upload request failed", "error", err)
 						}
+
+						pause(ctx, done)
 
 						continue
 					}

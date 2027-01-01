@@ -89,6 +89,34 @@ func NewClientWithConfig(cfg Config) *Client {
 	}
 }
 
+// retryDelay is how long a connection waits after a failed request.
+const retryDelay = 250 * time.Millisecond
+
+// do sends a request and treats any answer but 200 as an error, so that an
+// error page is not parsed, or timed as if it were test data.
+func (c *Client) do(req *http.Request) (*http.Response, error) {
+	resp, err := c.httpClient.Do(req)
+	if err != nil {
+		return nil, err
+	}
+
+	if resp.StatusCode != http.StatusOK {
+		_ = resp.Body.Close()
+		return nil, fmt.Errorf("unexpected status %s from %s", resp.Status, req.URL.Host)
+	}
+
+	return resp, nil
+}
+
+// pause waits before another attempt. It returns early when the test ends.
+func pause(ctx context.Context, done <-chan struct{}) {
+	select {
+	case <-ctx.Done():
+	case <-done:
+	case <-time.After(retryDelay):
+	}
+}
+
 // getToken fetches the token from fast.com's JavaScript file
 func (c *Client) getToken(ctx context.Context) (string, error) {
 	ctx, span := otel.Tracer("fastcom").Start(ctx, "fastcom.getToken")
@@ -102,7 +130,7 @@ func (c *Client) getToken(ctx context.Context) (string, error) {
 		return "", fmt.Errorf("failed to create request: %w", err)
 	}
 
-	resp, err := c.httpClient.Do(req)
+	resp, err := c.do(req)
 	if err != nil {
 		span.RecordError(err)
 		span.SetStatus(codes.Error, err.Error())
@@ -152,7 +180,7 @@ func (c *Client) getToken(ctx context.Context) (string, error) {
 		return "", fmt.Errorf("failed to create request for JS file: %w", err)
 	}
 
-	resp, err = c.httpClient.Do(req)
+	resp, err = c.do(req)
 	if err != nil {
 		span.RecordError(err)
 		span.SetStatus(codes.Error, err.Error())
@@ -210,7 +238,7 @@ func (c *Client) getTestURLs(ctx context.Context, token string) ([]string, error
 		return nil, fmt.Errorf("failed to create request: %w", err)
 	}
 
-	resp, err := c.httpClient.Do(req)
+	resp, err := c.do(req)
 	if err != nil {
 		span.RecordError(err)
 		span.SetStatus(codes.Error, err.Error())
