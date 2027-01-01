@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.2.136](https://github.com/d0ugal/internet-perf-exporter/compare/v0.2.135...v0.2.136) (2027-01-01)
+
+
+### Bug Fixes
+
+* do not measure error pages as download speed ([3b8bd5a](https://github.com/d0ugal/internet-perf-exporter/commit/3b8bd5ab26d68869d5b7303c88dfbe3f2bf4fc28))
+* update module github.com/d0ugal/promexporter to v1.14.81 ([#950](https://github.com/d0ugal/internet-perf-exporter/issues/950)) ([82a7ffe](https://github.com/d0ugal/internet-perf-exporter/commit/82a7ffe82e085d13b4bd7a1c16dfdae357ce3c86))
+* use the configured speedtest server and keep small values ([def6920](https://github.com/d0ugal/internet-perf-exporter/commit/def6920e53d5021ed4763960db74ac90ebfe027f))
+
 ## [0.2.135](https://github.com/d0ugal/internet-perf-exporter/compare/v0.2.134...v0.2.135) (2027-01-01)
 
 
