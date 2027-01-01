@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.2.135](https://github.com/d0ugal/internet-perf-exporter/compare/v0.2.134...v0.2.135) (2027-01-01)
+
+
+### Bug Fixes
+
+* queue speed tests and report failed ones ([de981b7](https://github.com/d0ugal/internet-perf-exporter/commit/de981b72443366778faf4f04056ea1f3515c290f))
+* update module github.com/gin-contrib/sse to v1.3.0 ([#943](https://github.com/d0ugal/internet-perf-exporter/issues/943)) ([8161390](https://github.com/d0ugal/internet-perf-exporter/commit/81613904f3777cebf72a4db22b58f10a3c87b59b))
+
 ## [0.2.134](https://github.com/d0ugal/internet-perf-exporter/compare/v0.2.133...v0.2.134) (2026-12-30)
 
 
